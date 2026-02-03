@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Phase 2 Test Page - HTML to Design</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 40px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f2f5;
+      color: #1a1a2e;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: bold;
+      color: #1a1a2e;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #4a4a68;
+      margin: 32px 0 16px 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #6b7280;
+      margin-bottom: 32px;
+    }
+
+    /* ===== Section: Color Formats ===== */
+    .color-section {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .color-box {
+      width: 100px;
+      height: 80px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .color-rgb {
+      background: rgb(59, 130, 246);
+      color: white;
+    }
+
+    .color-rgba {
+      background: rgba(239, 68, 68, 0.8);
+      color: white;
+    }
+
+    .color-hex6 {
+      background: #10b981;
+      color: white;
+    }
+
+    .color-hex3 {
+      background: #f90;
+      color: white;
+    }
+
+    .color-hex8 {
+      background: #8b5cf680;
+      color: white;
+    }
+
+    /* ===== Section: Typography ===== */
+    .typography-section {
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+
+    .text-large {
+      font-size: 28px;
+      font-weight: bold;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .text-medium {
+      font-size: 18px;
+      font-weight: 500;
+      color: #374151;
+      line-height: 28px;
+      margin-bottom: 8px;
+    }
+
+    .text-small {
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 22px;
+      letter-spacing: 0.5px;
+    }
+
+    .text-decorated {
+      margin-top: 16px;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .text-underline {
+      text-decoration: underline;
+      color: #2563eb;
+    }
+
+    .text-linethrough {
+      text-decoration: line-through;
+      color: #ef4444;
+    }
+
+    .text-uppercase {
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #7c3aed;
+    }
+
+    .text-center {
+      text-align: center;
+      background: #f3f4f6;
+      padding: 12px;
+      border-radius: 6px;
+      margin-top: 12px;
+    }
+
+    /* ===== Section: Borders ===== */
+    .border-section {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .border-box {
+      width: 120px;
+      height: 80px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    .border-solid {
+      border: 3px solid #3b82f6;
+      border-radius: 8px;
+    }
+
+    .border-dashed {
+      border: 2px dashed #f59e0b;
+      border-radius: 4px;
+    }
+
+    .border-mixed {
+      border-top: 4px solid #ef4444;
+      border-right: 2px solid #22c55e;
+      border-bottom: 4px solid #3b82f6;
+      border-left: 2px solid #a855f7;
+    }
+
+    .border-radius-mixed {
+      border: 2px solid #6366f1;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 4px;
+      border-bottom-right-radius: 20px;
+      border-bottom-left-radius: 4px;
+    }
+
+    .border-pill {
+      border: 2px solid #ec4899;
+      border-radius: 40px;
+      width: 160px;
+    }
+
+    /* ===== Section: Spacing ===== */
+    .spacing-section {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .spacing-outer {
+      background: #fef3c7;
+      padding: 4px;
+    }
+
+    .spacing-box {
+      background: #3b82f6;
+      color: white;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .padding-small {
+      padding: 8px;
+    }
+
+    .padding-medium {
+      padding: 16px;
+    }
+
+    .padding-large {
+      padding: 24px 48px;
+    }
+
+    .padding-asymmetric {
+      padding: 8px 24px 16px 32px;
+    }
+
+    /* ===== Section: Opacity ===== */
+    .opacity-section {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .opacity-box {
+      width: 80px;
+      height: 60px;
+      background: #8b5cf6;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .opacity-100 { opacity: 1; }
+    .opacity-75 { opacity: 0.75; }
+    .opacity-50 { opacity: 0.5; }
+    .opacity-25 { opacity: 0.25; }
+
+    /* ===== Section: Box Shadows ===== */
+    .shadow-section {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .shadow-box {
+      width: 120px;
+      height: 80px;
+      background: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    .shadow-sm {
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .shadow-md {
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .shadow-lg {
+      box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .shadow-colored {
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+    }
+
+    .shadow-inset {
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* ===== Section: Flexbox Layout ===== */
+    .flex-section {
+      margin-bottom: 24px;
+    }
+
+    .flex-container {
+      display: flex;
+      gap: 12px;
+      padding: 16px;
+      background: #e0e7ff;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .flex-row {
+      flex-direction: row;
+    }
+
+    .flex-column {
+      flex-direction: column;
+      max-width: 200px;
+    }
+
+    .flex-center {
+      justify-content: center;
+      align-items: center;
+      height: 100px;
+    }
+
+    .flex-between {
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .flex-item {
+      background: #6366f1;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* ===== Section: Grid Layout ===== */
+    .grid-section {
+      margin-bottom: 24px;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 16px;
+      background: #fce7f3;
+      border-radius: 8px;
+    }
+
+    .grid-item {
+      background: #ec4899;
+      color: white;
+      padding: 16px;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* ===== Section: Overflow ===== */
+    .overflow-section {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .overflow-box {
+      width: 150px;
+      height: 80px;
+      background: white;
+      border: 2px solid #d1d5db;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 12px;
+      color: #374151;
+    }
+
+    .overflow-hidden {
+      overflow: hidden;
+    }
+
+    .overflow-scroll {
+      overflow: auto;
+    }
+
+    .overflow-content {
+      width: 200px;
+      height: 120px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 4px;
+    }
+
+    /* ===== Section: Buttons (Combined Test) ===== */
+    .button-section {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+      border: none;
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #374151;
+      border: 2px solid #d1d5db;
+    }
+
+    .btn-success {
+      background: #10b981;
+      color: white;
+      border: none;
+      border-radius: 24px;
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      color: white;
+      border: none;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #6366f1;
+      border: 2px solid #6366f1;
+    }
+
+    /* ===== Section: Card Component ===== */
+    .card-section {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      width: 280px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 140px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .card-description {
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 22px;
+      margin-bottom: 16px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-price {
+      font-size: 20px;
+      font-weight: 700;
+      color: #059669;
+    }
+
+    .card-badge {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Phase 2 Test Page</h1>
+  <div class="subtitle">Comprehensive test for DOM traversal and style extraction</div>
+
+  <!-- Color Formats -->
+  <h2>Color Formats</h2>
+  <div class="color-section">
+    <div class="color-box color-rgb">rgb()</div>
+    <div class="color-box color-rgba">rgba()</div>
+    <div class="color-box color-hex6">#RRGGBB</div>
+    <div class="color-box color-hex3">#RGB</div>
+    <div class="color-box color-hex8">#RRGGBBAA</div>
+  </div>
+
+  <!-- Typography -->
+  <h2>Typography</h2>
+  <div class="typography-section">
+    <div class="text-large">Large Bold Heading</div>
+    <div class="text-medium">Medium text with custom line-height</div>
+    <div class="text-small">Small text with letter spacing for readability and longer content display.</div>
+    <div class="text-decorated">
+      <span class="text-underline">Underlined</span>
+      <span class="text-linethrough">Strikethrough</span>
+      <span class="text-uppercase">Uppercase</span>
+    </div>
+    <div class="text-center">Center Aligned Text</div>
+  </div>
+
+  <!-- Borders -->
+  <h2>Borders</h2>
+  <div class="border-section">
+    <div class="border-box border-solid">Solid</div>
+    <div class="border-box border-dashed">Dashed</div>
+    <div class="border-box border-mixed">Mixed Colors</div>
+    <div class="border-box border-radius-mixed">Mixed Radius</div>
+    <div class="border-box border-pill">Pill Shape</div>
+  </div>
+
+  <!-- Spacing -->
+  <h2>Spacing (Padding)</h2>
+  <div class="spacing-section">
+    <div class="spacing-outer">
+      <div class="spacing-box padding-small">8px</div>
+    </div>
+    <div class="spacing-outer">
+      <div class="spacing-box padding-medium">16px</div>
+    </div>
+    <div class="spacing-outer">
+      <div class="spacing-box padding-large">24px 48px</div>
+    </div>
+    <div class="spacing-outer">
+      <div class="spacing-box padding-asymmetric">Asymmetric</div>
+    </div>
+  </div>
+
+  <!-- Opacity -->
+  <h2>Opacity</h2>
+  <div class="opacity-section">
+    <div class="opacity-box opacity-100">100%</div>
+    <div class="opacity-box opacity-75">75%</div>
+    <div class="opacity-box opacity-50">50%</div>
+    <div class="opacity-box opacity-25">25%</div>
+  </div>
+
+  <!-- Box Shadows -->
+  <h2>Box Shadows</h2>
+  <div class="shadow-section">
+    <div class="shadow-box shadow-sm">Small</div>
+    <div class="shadow-box shadow-md">Medium</div>
+    <div class="shadow-box shadow-lg">Large</div>
+    <div class="shadow-box shadow-colored">Colored</div>
+    <div class="shadow-box shadow-inset">Inset</div>
+  </div>
+
+  <!-- Flexbox -->
+  <h2>Flexbox Layout</h2>
+  <div class="flex-section">
+    <div class="flex-container flex-row flex-between">
+      <div class="flex-item">Item 1</div>
+      <div class="flex-item">Item 2</div>
+      <div class="flex-item">Item 3</div>
+    </div>
+    <div class="flex-container flex-column">
+      <div class="flex-item">Vertical 1</div>
+      <div class="flex-item">Vertical 2</div>
+      <div class="flex-item">Vertical 3</div>
+    </div>
+  </div>
+
+  <!-- Grid -->
+  <h2>Grid Layout</h2>
+  <div class="grid-section">
+    <div class="grid-container">
+      <div class="grid-item">Grid 1</div>
+      <div class="grid-item">Grid 2</div>
+      <div class="grid-item">Grid 3</div>
+      <div class="grid-item">Grid 4</div>
+      <div class="grid-item">Grid 5</div>
+      <div class="grid-item">Grid 6</div>
+    </div>
+  </div>
+
+  <!-- Overflow -->
+  <h2>Overflow</h2>
+  <div class="overflow-section">
+    <div>
+      <div style="font-size: 12px; color: #6b7280; margin-bottom: 8px;">overflow: hidden</div>
+      <div class="overflow-box overflow-hidden">
+        <div class="overflow-content"></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size: 12px; color: #6b7280; margin-bottom: 8px;">overflow: auto</div>
+      <div class="overflow-box overflow-scroll">
+        <div class="overflow-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <h2>Buttons</h2>
+  <div class="button-section">
+    <div class="btn btn-primary">Primary</div>
+    <div class="btn btn-secondary">Secondary</div>
+    <div class="btn btn-success">Success</div>
+    <div class="btn btn-danger">Danger</div>
+    <div class="btn btn-ghost">Ghost</div>
+  </div>
+
+  <!-- Cards -->
+  <h2>Card Components</h2>
+  <div class="card-section">
+    <div class="card">
+      <div class="card-image"></div>
+      <div class="card-title">Product Card</div>
+      <div class="card-description">This is a complete card component with multiple elements and styling.</div>
+      <div class="card-footer">
+        <span class="card-price">$99.00</span>
+        <span class="card-badge">New</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-image"></div>
+      <div class="card-title">Another Card</div>
+      <div class="card-description">Testing nested elements with various typography and spacing styles.</div>
+      <div class="card-footer">
+        <span class="card-price">$149.00</span>
+        <span class="card-badge">Sale</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

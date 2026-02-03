@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML to Design</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>HTML to Design</h1>
+      <div class="server-status" id="serverStatus">
+        <span class="status-dot offline"></span>
+        <span class="status-text">Checking...</span>
+      </div>
+    </header>
+
+    <!-- Page Info -->
+    <section class="page-info" id="pageInfo">
+      <div class="page-title" id="pageTitle">Loading...</div>
+      <div class="page-url" id="pageUrl"></div>
+    </section>
+
+    <!-- Options -->
+    <section class="options">
+      <h2>Capture Options</h2>
+
+      <div class="option-group">
+        <label class="option">
+          <input type="checkbox" id="includeImages" checked>
+          <span>Include images</span>
+        </label>
+
+        <label class="option">
+          <input type="checkbox" id="includeSVGs" checked>
+          <span>Include SVGs</span>
+        </label>
+
+        <label class="option">
+          <input type="checkbox" id="detectAutoLayout" checked>
+          <span>Detect Auto Layout</span>
+        </label>
+      </div>
+
+      <div class="option-row">
+        <label for="maxDepth">Max depth:</label>
+        <select id="maxDepth">
+          <option value="10">10</option>
+          <option value="15">15</option>
+          <option value="20" selected>20</option>
+          <option value="25">25</option>
+          <option value="30">30</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Capture Button -->
+    <button class="capture-btn" id="captureBtn" disabled>
+      <span class="btn-text">Capture Page</span>
+      <span class="btn-loading" style="display: none;">
+        <span class="spinner"></span>
+        Capturing...
+      </span>
+    </button>
+
+    <!-- Progress -->
+    <div class="progress-container" id="progressContainer" style="display: none;">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-text" id="progressText">Preparing...</div>
+    </div>
+
+    <!-- Result -->
+    <div class="result" id="result" style="display: none;">
+      <div class="result-icon">✓</div>
+      <div class="result-text" id="resultText">Capture sent to Figma!</div>
+    </div>
+
+    <!-- Error -->
+    <div class="error" id="error" style="display: none;">
+      <div class="error-icon">✕</div>
+      <div class="error-text" id="errorText"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "HTML to Design",
+  "id": "html-to-design-local",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "networkAccess": {
+    "allowedDomains": ["http://localhost:3333", "ws://localhost:3333"],
+    "reasoning": "Communicates with local server via HTTP and WebSocket"
+  }
+}

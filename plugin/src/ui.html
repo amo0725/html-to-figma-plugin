@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    /* CSS_PLACEHOLDER */
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>HTML to Design</h1>
+      <div class="server-status" id="serverStatus">
+        <span class="status-dot"></span>
+        <span class="status-text">Connecting...</span>
+      </div>
+    </header>
+
+    <!-- Captures List -->
+    <section class="captures-section">
+      <div class="section-header">
+        <h2>Captures</h2>
+        <button class="refresh-btn" id="refreshBtn" title="Refresh">↻</button>
+      </div>
+
+      <div class="captures-list" id="capturesList">
+        <div class="empty-state">
+          <p>No captures yet.</p>
+          <p class="hint">Use the Chrome Extension to capture a webpage.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Import Options (shown when capture selected) -->
+    <section class="import-options" id="importOptions" style="display: none;">
+      <h2>Import Options</h2>
+      <div class="options-grid">
+        <label class="option">
+          <input type="checkbox" id="applyAutoLayout">
+          <span>Apply Auto Layout</span>
+        </label>
+        <label class="option">
+          <input type="checkbox" id="includeScreenshot">
+          <span>Include screenshot reference</span>
+        </label>
+      </div>
+      <button class="import-btn" id="importBtn">Import to Figma</button>
+    </section>
+
+    <!-- Progress -->
+    <div class="progress-section" id="progressSection" style="display: none;">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <p class="progress-text" id="progressText">Importing...</p>
+    </div>
+
+    <!-- Result -->
+    <div class="result-section" id="resultSection" style="display: none;">
+      <div class="result-icon success">✓</div>
+      <p class="result-text" id="resultText">Import complete!</p>
+    </div>
+
+    <!-- Error -->
+    <div class="error-section" id="errorSection" style="display: none;">
+      <div class="result-icon error">✕</div>
+      <p class="error-text" id="errorText"></p>
+    </div>
+  </div>
+
+  <script>
+    /* JS_PLACEHOLDER */
+  </script>
+</body>
+</html>
