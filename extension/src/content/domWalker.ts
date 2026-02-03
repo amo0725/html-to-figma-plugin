@@ -3,6 +3,7 @@ import type { DesignNode, NodeType } from '../../../shared/types/designNode';
 import type { CaptureOptions } from '../shared/types';
 import { extractStyles, extractLayoutInfo } from './styleExtractor';
 import { SKIP_TAGS, SEMANTIC_NAMES } from '../shared/constants';
+import { hasInlineChildren, extractTextSegments, isInlineOnlyContent } from './textSegmentExtractor';
 
 /**
  * Statistics collected during DOM traversal
@@ -96,6 +97,21 @@ export function generateNodeName(el: Element): string {
 }
 
 /**
+ * Check if element has visual styles that require it to be a frame
+ */
+function hasVisualStyles(computedStyle: CSSStyleDeclaration): boolean {
+  const hasBgColor = !!(computedStyle.backgroundColor &&
+    computedStyle.backgroundColor !== 'rgba(0, 0, 0, 0)' &&
+    computedStyle.backgroundColor !== 'transparent');
+  const hasBorder = !!(computedStyle.borderTopWidth && parseFloat(computedStyle.borderTopWidth) > 0);
+  const hasBoxShadow = !!(computedStyle.boxShadow && computedStyle.boxShadow !== 'none');
+  const hasRadius = !!(computedStyle.borderRadius && parseFloat(computedStyle.borderRadius) > 0) ||
+    !!(computedStyle.borderTopLeftRadius && parseFloat(computedStyle.borderTopLeftRadius) > 0);
+
+  return hasBgColor || hasBorder || hasBoxShadow || hasRadius;
+}
+
+/**
  * Determine the NodeType based on element and its styles
  */
 export function getNodeType(el: Element, computedStyle: CSSStyleDeclaration): NodeType {
@@ -107,25 +123,26 @@ export function getNodeType(el: Element, computedStyle: CSSStyleDeclaration): No
   if (tag === 'video') return 'video';
   if (tag === 'iframe') return 'iframe';
 
-  // Check if it's a pure text container
+  // Check if it's a pure text container (no children)
   const hasOnlyText =
     el.children.length === 0 &&
     el.textContent?.trim() &&
     el.textContent.trim().length > 0;
 
   if (hasOnlyText) {
-    // If it has visual styles (background, border, shadow, radius), treat as frame
-    const hasVisualStyles =
-      (computedStyle.backgroundColor &&
-        computedStyle.backgroundColor !== 'rgba(0, 0, 0, 0)' &&
-        computedStyle.backgroundColor !== 'transparent') ||
-      (computedStyle.borderTopWidth && parseFloat(computedStyle.borderTopWidth) > 0) ||
-      (computedStyle.boxShadow && computedStyle.boxShadow !== 'none') ||
-      (computedStyle.borderRadius && parseFloat(computedStyle.borderRadius) > 0) ||
-      (computedStyle.borderTopLeftRadius && parseFloat(computedStyle.borderTopLeftRadius) > 0);
+    // If it has visual styles, treat as frame with text child
+    if (hasVisualStyles(computedStyle)) {
+      return 'frame';
+    }
+    return 'text';
+  }
 
-    if (hasVisualStyles) {
-      return 'frame'; // Frame with text child
+  // Check if element contains only inline content (mixed style text)
+  // e.g., <p>This is <strong>bold</strong> text</p>
+  if (el.children.length > 0 && isInlineOnlyContent(el)) {
+    // If it has visual styles, treat as frame with text child
+    if (hasVisualStyles(computedStyle)) {
+      return 'frame';
     }
     return 'text';
   }
@@ -185,14 +202,21 @@ export function walkDOM(
   // Handle text content for text nodes
   if (nodeType === 'text' && el.textContent) {
     node.textContent = el.textContent.trim();
+
+    // Check for mixed inline styles (e.g., <p>normal <strong>bold</strong></p>)
+    if (hasInlineChildren(el)) {
+      const segments = extractTextSegments(el);
+      if (segments.length > 1) {
+        node.textSegments = segments;
+      }
+    }
   }
 
   // Handle images
   if (nodeType === 'image' && el instanceof HTMLImageElement) {
     node.imageUrl = el.src;
-    if (el.naturalWidth && el.naturalHeight) {
-      // Store natural dimensions for proper aspect ratio
-    }
+    // Note: naturalWidth/naturalHeight could be used for aspect ratio preservation
+    // but Figma uses actual rendered dimensions, so we use the bounding rect instead
   }
 
   // Handle SVG
@@ -200,13 +224,14 @@ export function walkDOM(
     node.svgContent = el.outerHTML;
   }
 
-  // Handle frame with text content (e.g., buttons)
+  // Handle frame with text content (e.g., buttons, styled paragraphs)
   // Create a virtual text child node
-  if (
-    nodeType === 'frame' &&
-    el.children.length === 0 &&
-    el.textContent?.trim()
-  ) {
+  // This includes frames with no children OR frames with inline-only content that have visual styles
+  const hasTextContent = el.textContent?.trim();
+  const isFrameWithInlineContent = nodeType === 'frame' && hasTextContent &&
+    (el.children.length === 0 || isInlineOnlyContent(el));
+
+  if (isFrameWithInlineContent) {
     const textAlign = computedStyle.textAlign;
     const isNonLeftAligned = textAlign === 'center' || textAlign === 'right' || textAlign === 'justify';
 
@@ -258,15 +283,31 @@ export function walkDOM(
       styles: extractStyles(computedStyle),
       children: [],
     };
+
+    // Check for mixed inline styles in frame's text content
+    if (hasInlineChildren(el)) {
+      const segments = extractTextSegments(el);
+      if (segments.length > 1) {
+        textChild.textSegments = segments;
+      }
+    }
+
     stats.textCount++;
     node.children.push(textChild);
   }
 
   // Recursively process children
-  for (const child of Array.from(el.children)) {
-    const childNode = walkDOM(child, rect, depth + 1, options, stats);
-    if (childNode) {
-      node.children.push(childNode);
+  // BUT skip if:
+  // - This is a text node (content already captured in textContent/textSegments)
+  // - This is a frame with inline-only content (content captured in virtual text child)
+  const skipChildrenProcessing = nodeType === 'text' || isFrameWithInlineContent;
+
+  if (!skipChildrenProcessing) {
+    for (const child of Array.from(el.children)) {
+      const childNode = walkDOM(child, rect, depth + 1, options, stats);
+      if (childNode) {
+        node.children.push(childNode);
+      }
     }
   }
 

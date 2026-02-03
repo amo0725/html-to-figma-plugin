@@ -1,4 +1,15 @@
 import type { NodeStyles, LayoutInfo } from '../../../shared/types/designNode';
+import { parseBoxShadow } from '../utils/boxShadowParser';
+import { parseGradient } from '../utils/gradientParser';
+import { parseTextShadow } from '../utils/textShadowParser';
+
+/**
+ * Type for accessing backdrop filter properties safely
+ */
+type StyleWithBackdropFilter = CSSStyleDeclaration & {
+  backdropFilter: string;
+  webkitBackdropFilter?: string;
+};
 
 /**
  * Parse a CSS dimension value (e.g., "16px") to a number
@@ -9,14 +20,49 @@ function parseDimension(value: string): number {
 }
 
 /**
+ * Extract URL from background-image if it's a url(), not a gradient
+ */
+function extractBackgroundImageUrl(backgroundImage: string | null): string | null {
+  if (!backgroundImage || backgroundImage === 'none') {
+    return null;
+  }
+
+  // If it's a gradient, return null (handled by parseGradient)
+  if (
+    backgroundImage.includes('linear-gradient') ||
+    backgroundImage.includes('radial-gradient') ||
+    backgroundImage.includes('conic-gradient')
+  ) {
+    return null;
+  }
+
+  // Extract url(...)
+  const urlMatch = backgroundImage.match(/url\(["']?(.*?)["']?\)/);
+  if (urlMatch) {
+    return urlMatch[1];
+  }
+
+  return null;
+}
+
+/**
+ * Get backdrop filter value from computed styles (with fallback for webkit prefix)
+ */
+function getBackdropFilter(computed: CSSStyleDeclaration): string | null {
+  const styles = computed as StyleWithBackdropFilter;
+  const value = styles.backdropFilter || styles.webkitBackdropFilter;
+  return value && value !== 'none' ? value : null;
+}
+
+/**
  * Extract all computed styles from an element into NodeStyles structure
  */
 export function extractStyles(computed: CSSStyleDeclaration): NodeStyles {
   return {
     // Background
     backgroundColor: computed.backgroundColor || null,
-    backgroundGradient: null, // TODO: Parse gradient in Phase 3
-    backgroundImage: computed.backgroundImage !== 'none' ? computed.backgroundImage : null,
+    backgroundGradient: parseGradient(computed.backgroundImage),
+    backgroundImage: extractBackgroundImageUrl(computed.backgroundImage),
 
     // Text
     color: computed.color || null,
@@ -63,11 +109,10 @@ export function extractStyles(computed: CSSStyleDeclaration): NodeStyles {
 
     // Effects
     opacity: parseFloat(computed.opacity) || 1,
-    boxShadows: null, // TODO: Parse in Phase 3
-    textShadow: null, // TODO: Parse in Phase 3
+    boxShadows: parseBoxShadow(computed.boxShadow).length > 0 ? parseBoxShadow(computed.boxShadow) : null,
+    textShadow: parseTextShadow(computed.textShadow),
     filter: computed.filter !== 'none' ? computed.filter : null,
-    backdropFilter:
-      (computed as any).backdropFilter !== 'none' ? (computed as any).backdropFilter : null,
+    backdropFilter: getBackdropFilter(computed),
     mixBlendMode: computed.mixBlendMode,
 
     // Overflow

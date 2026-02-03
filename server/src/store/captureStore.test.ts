@@ -6,6 +6,8 @@ import {
   getCaptureCount,
   clearAllCaptures,
   hasCapture,
+  startCleanup,
+  stopCleanup,
 } from './captureStore';
 import type { CaptureData } from '../types/index';
 
@@ -218,6 +220,31 @@ describe('captureStore', () => {
 
       expect(getCaptureCount()).toBe(0);
       expect(getAllCaptures()).toEqual([]);
+    });
+  });
+
+  describe('cleanup timer', () => {
+    afterEach(() => {
+      stopCleanup();
+    });
+
+    it('should start cleanup without error', () => {
+      expect(() => startCleanup()).not.toThrow();
+    });
+
+    it('should not start multiple cleanup timers', () => {
+      startCleanup();
+      startCleanup(); // Should be a no-op
+      expect(() => stopCleanup()).not.toThrow();
+    });
+
+    it('should stop cleanup without error', () => {
+      startCleanup();
+      expect(() => stopCleanup()).not.toThrow();
+    });
+
+    it('should handle stop when not started', () => {
+      expect(() => stopCleanup()).not.toThrow();
     });
   });
 });

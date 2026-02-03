@@ -1,5 +1,6 @@
 import { Router, Request, Response } from 'express';
 import type { ProxyImageRequest } from '../types/index';
+import { validateExternalUrl } from '../utils/urlValidator';
 
 export function createProxyRouter(): Router {
   const router = Router();
@@ -7,6 +8,7 @@ export function createProxyRouter(): Router {
   /**
    * POST /api/proxy-image
    * Proxy download external images to avoid CORS issues
+   * Protected against SSRF attacks
    */
   router.post('/proxy-image', async (req: Request, res: Response) => {
     try {
@@ -17,15 +19,10 @@ export function createProxyRouter(): Router {
         return;
       }
 
-      // Validate URL
-      let parsedUrl: URL;
-      try {
-        parsedUrl = new URL(url);
-        if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
-          throw new Error('Invalid protocol');
-        }
-      } catch {
-        res.status(400).json({ error: 'Invalid URL' });
+      // Validate URL against SSRF attacks
+      const validationError = validateExternalUrl(url);
+      if (validationError) {
+        res.status(400).json({ error: validationError });
         return;
       }
 
@@ -52,8 +49,8 @@ export function createProxyRouter(): Router {
       res.set('Content-Length', buffer.length.toString());
       res.set('Cache-Control', 'public, max-age=3600');
       res.send(buffer);
-    } catch (error) {
-      console.error('Proxy image error:', error);
+    } catch {
+      // Error details are not exposed to client for security
       res.status(500).json({ error: 'Failed to proxy image' });
     }
   });

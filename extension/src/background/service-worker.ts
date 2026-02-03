@@ -46,8 +46,7 @@ async function sendCaptureToServer(captureData: CaptureData): Promise<boolean> {
     });
 
     return response.ok;
-  } catch (error) {
-    console.error('Failed to send capture to server:', error);
+  } catch {
     return false;
   }
 }
@@ -97,7 +96,6 @@ async function handleStartCapture(
   tabId?: number
 ): Promise<void> {
   if (!tabId) {
-    console.error('No tab ID provided');
     return;
   }
 
@@ -114,13 +112,11 @@ async function handleStartCapture(
       options,
     });
   } catch (error) {
-    console.error('Failed to start capture:', error);
     chrome.runtime.sendMessage({
       type: 'CAPTURE_ERROR',
-      error: String(error),
+      error: error instanceof Error ? error.message : 'Failed to start capture',
     });
   }
 }
 
-// Log when service worker starts
-console.log('HTML to Design Extension - Service Worker started');
+// Service worker initialized

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Phase 2 Test Page - HTML to Design</title>
+  <title>Phase 3 Test Page - HTML to Design</title>
   <style>
     * {
       box-sizing: border-box;
@@ -141,6 +141,43 @@
       border-radius: 6px;
       margin-top: 12px;
     }
+
+    /* ===== Section: Font Weights ===== */
+    .font-weight-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .font-weight-box {
+      background: white;
+      padding: 12px 16px;
+      border-radius: 8px;
+      min-width: 120px;
+      text-align: center;
+    }
+
+    .font-weight-box .weight-value {
+      font-size: 11px;
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+
+    .font-weight-box .weight-text {
+      font-size: 16px;
+      color: #1f2937;
+    }
+
+    .fw-100 { font-weight: 100; }
+    .fw-200 { font-weight: 200; }
+    .fw-300 { font-weight: 300; }
+    .fw-400 { font-weight: 400; }
+    .fw-500 { font-weight: 500; }
+    .fw-600 { font-weight: 600; }
+    .fw-700 { font-weight: 700; }
+    .fw-800 { font-weight: 800; }
+    .fw-900 { font-weight: 900; }
 
     /* ===== Section: Borders ===== */
     .border-section {
@@ -295,6 +332,111 @@
       box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
     }
 
+    /* ===== Section: Blend Modes ===== */
+    .blend-section {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .blend-container {
+      width: 120px;
+      height: 100px;
+      background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+      border-radius: 12px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .blend-box {
+      width: 80px;
+      height: 60px;
+      background: #ef4444;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: white;
+      font-weight: 600;
+    }
+
+    .blend-multiply {
+      mix-blend-mode: multiply;
+    }
+
+    .blend-screen {
+      mix-blend-mode: screen;
+    }
+
+    .blend-overlay {
+      mix-blend-mode: overlay;
+    }
+
+    .blend-darken {
+      mix-blend-mode: darken;
+    }
+
+    .blend-lighten {
+      mix-blend-mode: lighten;
+    }
+
+    /* ===== Section: Backdrop Filter ===== */
+    .backdrop-section {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .backdrop-container {
+      width: 200px;
+      height: 140px;
+      background: linear-gradient(135deg, #f97316 0%, #ec4899 50%, #8b5cf6 100%);
+      border-radius: 16px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .backdrop-box {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: white;
+      font-weight: 600;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+
+    .backdrop-blur-sm {
+      backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .backdrop-blur-md {
+      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .backdrop-blur-lg {
+      backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .backdrop-blur-dark {
+      backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, 0.3);
+    }
+
     /* ===== Section: Flexbox Layout ===== */
     .flex-section {
       margin-bottom: 24px;
@@ -365,12 +507,13 @@
     /* ===== Section: Overflow ===== */
     .overflow-section {
       display: flex;
-      gap: 24px;
+      gap: 20px;
+      flex-wrap: wrap;
       margin-bottom: 24px;
     }
 
     .overflow-box {
-      width: 150px;
+      width: 140px;
       height: 80px;
       background: white;
       border: 2px solid #d1d5db;
@@ -384,8 +527,16 @@
       overflow: hidden;
     }
 
-    .overflow-scroll {
+    .overflow-auto {
       overflow: auto;
+    }
+
+    .overflow-scroll {
+      overflow: scroll;
+    }
+
+    .overflow-visible {
+      overflow: visible;
     }
 
     .overflow-content {
@@ -506,8 +657,8 @@
   </style>
 </head>
 <body>
-  <h1>Phase 2 Test Page</h1>
-  <div class="subtitle">Comprehensive test for DOM traversal and style extraction</div>
+  <h1>Phase 3 Test Page</h1>
+  <div class="subtitle">Comprehensive test for shadows, gradients, blend modes, and backdrop filters</div>
 
   <!-- Color Formats -->
   <h2>Color Formats</h2>
@@ -517,6 +668,47 @@
     <div class="color-box color-hex6">#RRGGBB</div>
     <div class="color-box color-hex3">#RGB</div>
     <div class="color-box color-hex8">#RRGGBBAA</div>
+  </div>
+
+  <!-- Font Weights -->
+  <h2>Font Weights (All 9 Levels)</h2>
+  <div class="font-weight-section">
+    <div class="font-weight-box">
+      <div class="weight-value">100 - Thin</div>
+      <div class="weight-text fw-100">Aa Bb Cc</div>
+    </div>
+    <div class="font-weight-box">
+      <div class="weight-value">200 - Extra Light</div>
+      <div class="weight-text fw-200">Aa Bb Cc</div>
+    </div>
+    <div class="font-weight-box">
+      <div class="weight-value">300 - Light</div>
+      <div class="weight-text fw-300">Aa Bb Cc</div>
+    </div>
+    <div class="font-weight-box">
+      <div class="weight-value">400 - Regular</div>
+      <div class="weight-text fw-400">Aa Bb Cc</div>
+    </div>
+    <div class="font-weight-box">
+      <div class="weight-value">500 - Medium</div>
+      <div class="weight-text fw-500">Aa Bb Cc</div>
+    </div>
+    <div class="font-weight-box">
+      <div class="weight-value">600 - Semi Bold</div>
+      <div class="weight-text fw-600">Aa Bb Cc</div>
+    </div>
+    <div class="font-weight-box">
+      <div class="weight-value">700 - Bold</div>
+      <div class="weight-text fw-700">Aa Bb Cc</div>
+    </div>
+    <div class="font-weight-box">
+      <div class="weight-value">800 - Extra Bold</div>
+      <div class="weight-text fw-800">Aa Bb Cc</div>
+    </div>
+    <div class="font-weight-box">
+      <div class="weight-value">900 - Black</div>
+      <div class="weight-text fw-900">Aa Bb Cc</div>
+    </div>
   </div>
 
   <!-- Typography -->
@@ -579,6 +771,64 @@
     <div class="shadow-box shadow-inset">Inset</div>
   </div>
 
+  <!-- Blend Modes -->
+  <h2>Blend Modes</h2>
+  <div class="blend-section">
+    <div>
+      <div style="font-size: 11px; color: #6b7280; margin-bottom: 6px; text-align: center;">Normal</div>
+      <div class="blend-container">
+        <div class="blend-box">Normal</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size: 11px; color: #6b7280; margin-bottom: 6px; text-align: center;">Multiply</div>
+      <div class="blend-container">
+        <div class="blend-box blend-multiply">Multiply</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size: 11px; color: #6b7280; margin-bottom: 6px; text-align: center;">Screen</div>
+      <div class="blend-container">
+        <div class="blend-box blend-screen">Screen</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size: 11px; color: #6b7280; margin-bottom: 6px; text-align: center;">Overlay</div>
+      <div class="blend-container">
+        <div class="blend-box blend-overlay">Overlay</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size: 11px; color: #6b7280; margin-bottom: 6px; text-align: center;">Darken</div>
+      <div class="blend-container">
+        <div class="blend-box blend-darken">Darken</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size: 11px; color: #6b7280; margin-bottom: 6px; text-align: center;">Lighten</div>
+      <div class="blend-container">
+        <div class="blend-box blend-lighten">Lighten</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backdrop Filter -->
+  <h2>Backdrop Filter (Blur)</h2>
+  <div class="backdrop-section">
+    <div class="backdrop-container">
+      <div class="backdrop-box backdrop-blur-sm">blur(4px)</div>
+    </div>
+    <div class="backdrop-container">
+      <div class="backdrop-box backdrop-blur-md">blur(8px)</div>
+    </div>
+    <div class="backdrop-container">
+      <div class="backdrop-box backdrop-blur-lg">blur(16px)</div>
+    </div>
+    <div class="backdrop-container">
+      <div class="backdrop-box backdrop-blur-dark">blur(12px) dark</div>
+    </div>
+  </div>
+
   <!-- Flexbox -->
   <h2>Flexbox Layout</h2>
   <div class="flex-section">
@@ -611,16 +861,32 @@
   <h2>Overflow</h2>
   <div class="overflow-section">
     <div>
-      <div style="font-size: 12px; color: #6b7280; margin-bottom: 8px;">overflow: hidden</div>
+      <div style="font-size: 11px; color: #6b7280; margin-bottom: 6px;">overflow: hidden</div>
       <div class="overflow-box overflow-hidden">
         <div class="overflow-content"></div>
       </div>
+      <div style="font-size: 10px; color: #22c55e; margin-top: 4px;">✓ clips content</div>
     </div>
     <div>
-      <div style="font-size: 12px; color: #6b7280; margin-bottom: 8px;">overflow: auto</div>
+      <div style="font-size: 11px; color: #6b7280; margin-bottom: 6px;">overflow: auto</div>
+      <div class="overflow-box overflow-auto">
+        <div class="overflow-content"></div>
+      </div>
+      <div style="font-size: 10px; color: #22c55e; margin-top: 4px;">✓ clips content</div>
+    </div>
+    <div>
+      <div style="font-size: 11px; color: #6b7280; margin-bottom: 6px;">overflow: scroll</div>
       <div class="overflow-box overflow-scroll">
         <div class="overflow-content"></div>
       </div>
+      <div style="font-size: 10px; color: #22c55e; margin-top: 4px;">✓ clips content</div>
+    </div>
+    <div>
+      <div style="font-size: 11px; color: #6b7280; margin-bottom: 6px;">overflow: visible</div>
+      <div class="overflow-box overflow-visible">
+        <div class="overflow-content"></div>
+      </div>
+      <div style="font-size: 10px; color: #ef4444; margin-top: 4px;">✗ no clip</div>
     </div>
   </div>
 
@@ -653,6 +919,85 @@
       <div class="card-footer">
         <span class="card-price">$149.00</span>
         <span class="card-badge">Sale</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW: Text Shadow Section -->
+  <h2>Text Shadow (Phase 3)</h2>
+  <div style="background: white; padding: 24px; border-radius: 12px; margin-bottom: 24px;">
+    <div style="display: flex; gap: 32px; flex-wrap: wrap;">
+      <div>
+        <div style="font-size: 11px; color: #6b7280; margin-bottom: 8px;">Basic Shadow</div>
+        <p style="font-size: 24px; font-weight: bold; color: #1a1a2e; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Shadow Text</p>
+      </div>
+      <div>
+        <div style="font-size: 11px; color: #6b7280; margin-bottom: 8px;">Colored Shadow</div>
+        <p style="font-size: 24px; font-weight: bold; color: #3b82f6; text-shadow: 3px 3px 6px rgba(59,130,246,0.5);">Blue Glow</p>
+      </div>
+      <div>
+        <div style="font-size: 11px; color: #6b7280; margin-bottom: 8px;">No Blur Shadow</div>
+        <p style="font-size: 24px; font-weight: bold; color: #ef4444; text-shadow: 2px 2px #000;">Hard Shadow</p>
+      </div>
+      <div>
+        <div style="font-size: 11px; color: #6b7280; margin-bottom: 8px;">Negative Offset</div>
+        <p style="font-size: 24px; font-weight: bold; color: #10b981; text-shadow: -2px -2px 3px rgba(0,0,0,0.3);">Top-Left</p>
+      </div>
+      <div style="background: #1a1a2e; padding: 16px; border-radius: 8px;">
+        <div style="font-size: 11px; color: #9ca3af; margin-bottom: 8px;">Light on Dark</div>
+        <p style="font-size: 24px; font-weight: bold; color: white; text-shadow: 0 0 10px rgba(255,255,255,0.8);">Glow Effect</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW: Mixed Style Text (textSegments) Section -->
+  <h2>Mixed Style Text / textSegments (Phase 3)</h2>
+  <div style="background: white; padding: 24px; border-radius: 12px; margin-bottom: 24px;">
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+
+      <div>
+        <div style="font-size: 11px; color: #6b7280; margin-bottom: 8px;">Bold + Normal</div>
+        <p style="font-size: 16px; color: #1a1a2e;">This is <strong>bold text</strong> mixed with normal text.</p>
+      </div>
+
+      <div>
+        <div style="font-size: 11px; color: #6b7280; margin-bottom: 8px;">Italic + Normal</div>
+        <p style="font-size: 16px; color: #1a1a2e;">This is <em>italic text</em> in a sentence.</p>
+      </div>
+
+      <div>
+        <div style="font-size: 11px; color: #6b7280; margin-bottom: 8px;">Bold + Italic</div>
+        <p style="font-size: 16px; color: #1a1a2e;">Normal <strong>bold</strong> and <em>italic</em> text.</p>
+      </div>
+
+      <div>
+        <div style="font-size: 11px; color: #6b7280; margin-bottom: 8px;">Multiple Colors</div>
+        <p style="font-size: 16px;"><span style="color: #ef4444;">Red</span> <span style="color: #10b981;">Green</span> <span style="color: #3b82f6;">Blue</span> text segments.</p>
+      </div>
+
+      <div>
+        <div style="font-size: 11px; color: #6b7280; margin-bottom: 8px;">Links</div>
+        <p style="font-size: 16px; color: #1a1a2e;">Click <a href="https://example.com" style="color: #3b82f6; text-decoration: underline;">this link</a> for more info.</p>
+      </div>
+
+      <div>
+        <div style="font-size: 11px; color: #6b7280; margin-bottom: 8px;">Text Decoration</div>
+        <p style="font-size: 16px; color: #1a1a2e;">Normal <u>underlined</u> and <s>strikethrough</s> text.</p>
+      </div>
+
+      <div>
+        <div style="font-size: 11px; color: #6b7280; margin-bottom: 8px;">Font Size Variations</div>
+        <p style="font-size: 16px; color: #1a1a2e;">Normal <span style="font-size: 12px;">small</span> and <span style="font-size: 20px;">large</span> text.</p>
+      </div>
+
+      <div>
+        <div style="font-size: 11px; color: #6b7280; margin-bottom: 8px;">Complex Mix</div>
+        <p style="font-size: 16px; color: #1a1a2e;">Start <strong style="color: #ef4444;">bold red</strong> then <em style="color: #3b82f6;">italic blue</em> and <span style="font-size: 20px; font-weight: bold; color: #10b981;">big bold green</span> end.</p>
+      </div>
+
+      <div>
+        <div style="font-size: 11px; color: #6b7280; margin-bottom: 8px;">Code Inline</div>
+        <p style="font-size: 16px; color: #1a1a2e;">Run <code style="background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-family: monospace; color: #ef4444;">npm install</code> to install.</p>
       </div>
     </div>
   </div>

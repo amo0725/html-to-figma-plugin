@@ -80,7 +80,7 @@ function connectWebSocket(): void {
   ws = new WebSocket(`ws://localhost:3333/ws`);
 
   ws.onopen = () => {
-    console.log('WebSocket connected');
+    // WebSocket connected
   };
 
   ws.onmessage = (event) => {
@@ -100,13 +100,12 @@ function connectWebSocket(): void {
   };
 
   ws.onclose = () => {
-    console.log('WebSocket disconnected');
     // Attempt reconnect after 3 seconds
     setTimeout(connectWebSocket, 3000);
   };
 
   ws.onerror = () => {
-    console.log('WebSocket error');
+    // WebSocket error - will reconnect on close
   };
 }
 

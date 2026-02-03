@@ -214,6 +214,49 @@ describe('styleExtractor', () => {
 
       document.body.removeChild(div);
     });
+
+    it('should extract box-shadow', () => {
+      const div = document.createElement('div');
+      div.style.boxShadow = '0 2px 4px rgba(0, 0, 0, 0.1)';
+      document.body.appendChild(div);
+
+      const computed = getComputedStyle(div);
+      const styles = extractStyles(computed);
+
+      expect(styles.boxShadows).not.toBeNull();
+      expect(styles.boxShadows).toHaveLength(1);
+      expect(styles.boxShadows![0].offsetY).toBe(2);
+      expect(styles.boxShadows![0].blur).toBe(4);
+
+      document.body.removeChild(div);
+    });
+
+    it('should extract multiple box-shadows', () => {
+      const div = document.createElement('div');
+      div.style.boxShadow = '0 2px 4px rgba(0, 0, 0, 0.1), 0 8px 16px rgba(0, 0, 0, 0.2)';
+      document.body.appendChild(div);
+
+      const computed = getComputedStyle(div);
+      const styles = extractStyles(computed);
+
+      expect(styles.boxShadows).toHaveLength(2);
+      expect(styles.boxShadows![0].blur).toBe(4);
+      expect(styles.boxShadows![1].blur).toBe(16);
+
+      document.body.removeChild(div);
+    });
+
+    it('should return null boxShadows when none', () => {
+      const div = document.createElement('div');
+      document.body.appendChild(div);
+
+      const computed = getComputedStyle(div);
+      const styles = extractStyles(computed);
+
+      expect(styles.boxShadows === null || styles.boxShadows?.length === 0).toBe(true);
+
+      document.body.removeChild(div);
+    });
   });
 
   describe('extractLayoutInfo', () => {

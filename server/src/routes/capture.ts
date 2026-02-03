@@ -6,8 +6,8 @@ import {
   getCapture,
   getAllCaptures,
   deleteCapture,
-  getCaptureCount,
 } from '../store/captureStore';
+import { logger } from '../utils/logger';
 import type {
   CaptureData,
   CaptureListResponse,
@@ -103,15 +103,15 @@ export function createCaptureRouter(wss: WebSocketServer): Router {
         timestamp: captureData.timestamp,
       });
 
-      console.log(`📥 Received capture: ${captureData.title} (${captureData.id})`);
-      console.log(`   Nodes: ${captureData.stats.totalNodes}, Size: ${compressedData.length} bytes`);
+      logger.info(`📥 Received capture: ${captureData.title} (${captureData.id})`);
+      logger.info(`   Nodes: ${captureData.stats.totalNodes}, Size: ${compressedData.length} bytes`);
 
       res.json({
         success: true,
         id: captureData.id,
       } as CreateCaptureResponse);
     } catch (error) {
-      console.error('Error processing capture:', error);
+      logger.error('Error processing capture:', error);
       res.status(500).json({
         success: false,
         id: '',
@@ -186,7 +186,7 @@ export function createCaptureRouter(wss: WebSocketServer): Router {
       id,
     });
 
-    console.log(`🗑️ Deleted capture: ${id}`);
+    logger.info(`🗑️ Deleted capture: ${id}`);
 
     res.json({
       success: true,
